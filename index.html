@@ -226,24 +226,24 @@
 
     <script>
         // --- 遊戲數據與狀態 (加入超級進化/特殊形態) ---
-        const pokeBaseUrl = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/';
+        const pokeBaseUrl = 'https://img.pokemondb.net/sprites/home/normal/';
         const pokemonData = [
-            { name: '奇異種子', stages: [{id: 1, name: '奇異種子'}, {id: 2, name: '妙蛙草'}, {id: 3, name: '妙蛙花'}, {id: 10033, name: '超級妙蛙花'}] },
-            { name: '小火龍', stages: [{id: 4, name: '小火龍'}, {id: 5, name: '火恐龍'}, {id: 6, name: '噴火龍'}, {id: 10034, name: '超級噴火龍X'}] },
-            { name: '車厘龜', stages: [{id: 7, name: '車厘龜'}, {id: 8, name: '卡咪龜'}, {id: 9, name: '水箭龜'}, {id: 10036, name: '超級水箭龜'}] },
-            { name: '比卡超', stages: [{id: 25, name: '比卡超'}, {id: 26, name: '雷丘'}, {id: 10100, name: '阿羅拉雷丘'}, {id: 10199, name: '超極巨化比卡超'}] },
-            { name: '伊貝', stages: [{id: 133, name: '伊貝'}, {id: 134, name: '水伊貝'}, {id: 135, name: '雷伊貝'}, {id: 10200, name: '超極巨化伊貝'}] },
-            { name: '呱呱泡蛙', stages: [{id: 656, name: '呱呱泡蛙'}, {id: 657, name: '呱頭蛙'}, {id: 658, name: '甲賀忍蛙'}, {id: 10116, name: '小智版甲賀忍蛙'}] },
-            { name: '木木梟', stages: [{id: 722, name: '木木梟'}, {id: 723, name: '投羽梟'}, {id: 724, name: '狙射樹梟'}] },
-            { name: '火斑喵', stages: [{id: 725, name: '火斑喵'}, {id: 726, name: '炎熱喵'}, {id: 727, name: '熾焰咆哮虎'}] },
-            { name: '球球海獅', stages: [{id: 728, name: '球球海獅'}, {id: 729, name: '花漾海獅'}, {id: 730, name: '西獅海壬'}] },
-            { name: '草苗龜', stages: [{id: 387, name: '草苗龜'}, {id: 388, name: '樹林龜'}, {id: 389, name: '土台龜'}] },
-            { name: '小火焰猴', stages: [{id: 390, name: '小火焰猴'}, {id: 391, name: '猛火猴'}, {id: 392, name: '烈焰猴'}] },
-            { name: '波加曼', stages: [{id: 393, name: '波加曼'}, {id: 394, name: '波皇子'}, {id: 395, name: '帝王拿波'}] },
-            { name: '藤藤蛇', stages: [{id: 495, name: '藤藤蛇'}, {id: 496, name: '青藤蛇'}, {id: 497, name: '君主蛇'}] },
-            { name: '暖暖豬', stages: [{id: 498, name: '暖暖豬'}, {id: 499, name: '炒炒豬'}, {id: 500, name: '炎武王'}] },
-            { name: '水水獺', stages: [{id: 501, name: '水水獺'}, {id: 502, name: '雙刃丸'}, {id: 503, name: '大劍鬼'}] },
-            { name: '水躍魚', stages: [{id: 258, name: '水躍魚'}, {id: 259, name: '沼躍魚'}, {id: 260, name: '巨沼怪'}, {id: 10064, name: '超級巨沼怪'}] }
+            { name: '奇異種子', stages: [{slug: 'bulbasaur', name: '奇異種子'}, {slug: 'ivysaur', name: '妙蛙草'}, {slug: 'venusaur', name: '妙蛙花'}, {slug: 'venusaur-mega', name: '超級妙蛙花'}] },
+            { name: '小火龍', stages: [{slug: 'charmander', name: '小火龍'}, {slug: 'charmeleon', name: '火恐龍'}, {slug: 'charizard', name: '噴火龍'}, {slug: 'charizard-mega-x', name: '超級噴火龍X'}] },
+            { name: '車厘龜', stages: [{slug: 'squirtle', name: '車厘龜'}, {slug: 'wartortle', name: '卡咪龜'}, {slug: 'blastoise', name: '水箭龜'}, {slug: 'blastoise-mega', name: '超級水箭龜'}] },
+            { name: '比卡超', stages: [{slug: 'pikachu', name: '比卡超'}, {slug: 'raichu', name: '雷丘'}, {slug: 'raichu-alola', name: '阿羅拉雷丘'}, {slug: 'pikachu-gigantamax', name: '超極巨化比卡超'}] },
+            { name: '伊貝', stages: [{slug: 'eevee', name: '伊貝'}, {slug: 'vaporeon', name: '水伊貝'}, {slug: 'jolteon', name: '雷伊貝'}, {slug: 'eevee-gigantamax', name: '超極巨化伊貝'}] },
+            { name: '呱呱泡蛙', stages: [{slug: 'froakie', name: '呱呱泡蛙'}, {slug: 'frogadier', name: '呱頭蛙'}, {slug: 'greninja', name: '甲賀忍蛙'}, {slug: 'greninja-ash', name: '小智版甲賀忍蛙'}] },
+            { name: '木木梟', stages: [{slug: 'rowlet', name: '木木梟'}, {slug: 'dartrix', name: '投羽梟'}, {slug: 'decidueye', name: '狙射樹梟'}] },
+            { name: '火斑喵', stages: [{slug: 'litten', name: '火斑喵'}, {slug: 'torracat', name: '炎熱喵'}, {slug: 'incineroar', name: '熾焰咆哮虎'}] },
+            { name: '球球海獅', stages: [{slug: 'popplio', name: '球球海獅'}, {slug: 'brionne', name: '花漾海獅'}, {slug: 'primarina', name: '西獅海壬'}] },
+            { name: '草苗龜', stages: [{slug: 'turtwig', name: '草苗龜'}, {slug: 'grotle', name: '樹林龜'}, {slug: 'torterra', name: '土台龜'}] },
+            { name: '小火焰猴', stages: [{slug: 'chimchar', name: '小火焰猴'}, {slug: 'monferno', name: '猛火猴'}, {slug: 'infernape', name: '烈焰猴'}] },
+            { name: '波加曼', stages: [{slug: 'piplup', name: '波加曼'}, {slug: 'prinplup', name: '波皇子'}, {slug: 'empoleon', name: '帝王拿波'}] },
+            { name: '藤藤蛇', stages: [{slug: 'snivy', name: '藤藤蛇'}, {slug: 'servine', name: '青藤蛇'}, {slug: 'serperior', name: '君主蛇'}] },
+            { name: '暖暖豬', stages: [{slug: 'tepig', name: '暖暖豬'}, {slug: 'pignite', name: '炒炒豬'}, {slug: 'emboar', name: '炎武王'}] },
+            { name: '水水獺', stages: [{slug: 'oshawott', name: '水水獺'}, {slug: 'dewott', name: '雙刃丸'}, {slug: 'samurott', name: '大劍鬼'}] },
+            { name: '水躍魚', stages: [{slug: 'mudkip', name: '水躍魚'}, {slug: 'marshtomp', name: '沼躍魚'}, {slug: 'swampert', name: '巨沼怪'}, {slug: 'swampert-mega', name: '超級巨沼怪'}] }
         ];
 
         // 自動設定進化門檻：確保玩家在贏得 10 題的過程中能體驗所有進化
@@ -301,7 +301,7 @@
                 const card = document.createElement('div');
                 card.className = 'pokemon-card bg-white/90 p-3 md:p-4 rounded-xl shadow-md border-2 border-gray-200 cursor-pointer flex flex-col items-center';
                 card.innerHTML = `
-                    <img src="${pokeBaseUrl}${p.stages[0].id}.png" class="h-20 w-20 md:h-24 md:w-24 object-contain mb-2" alt="${p.name}">
+                    <img src="${pokeBaseUrl}${p.stages[0].slug}.png" class="h-20 w-20 md:h-24 md:w-24 object-contain mb-2" alt="${p.name}">
                     <span class="font-bold text-gray-700 text-sm md:text-base">${p.name}</span>
                 `;
                 card.onclick = () => selectPokemon(p);
@@ -325,8 +325,8 @@
         function startGame() {
             showScreen('game-screen');
             
-            document.getElementById('p1-sprite').src = `${pokeBaseUrl}${state.p1.data.stages[0].id}.png`;
-            document.getElementById('p2-sprite').src = `${pokeBaseUrl}${state.p2.data.stages[0].id}.png`;
+            document.getElementById('p1-sprite').src = `${pokeBaseUrl}${state.p1.data.stages[0].slug}.png`;
+            document.getElementById('p2-sprite').src = `${pokeBaseUrl}${state.p2.data.stages[0].slug}.png`;
             
             updateVisuals();
             nextQuestion();
@@ -471,7 +471,7 @@
                     
                     imgEl.classList.add('evolving');
                     setTimeout(() => {
-                        imgEl.src = `${pokeBaseUrl}${newStage.id}.png`;
+                        imgEl.src = `${pokeBaseUrl}${newStage.slug}.png`;
                     }, 750);
                     
                     setTimeout(() => {
@@ -528,12 +528,12 @@
                 winnerText.innerText = "玩家 1 獲勝！";
                 winnerText.className = "text-7xl font-black text-blue-500 mb-6 drop-shadow-md";
                 const p1Stage = state.p1.data.stages[state.p1.currentStageIndex];
-                winnerSprite.src = `${pokeBaseUrl}${p1Stage.id}.png`;
+                winnerSprite.src = `${pokeBaseUrl}${p1Stage.slug}.png`;
             } else {
                 winnerText.innerText = "玩家 2 獲勝！";
                 winnerText.className = "text-7xl font-black text-red-500 mb-6 drop-shadow-md";
                 const p2Stage = state.p2.data.stages[state.p2.currentStageIndex];
-                winnerSprite.src = `${pokeBaseUrl}${p2Stage.id}.png`;
+                winnerSprite.src = `${pokeBaseUrl}${p2Stage.slug}.png`;
             }
         }
     </script>
